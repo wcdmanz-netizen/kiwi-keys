@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiwi Keys. A book you can play.</title>
+<meta name="description" content="Kids build their own cardboard keyboard and synth, one part at a time, with a Kiwi story book as the build manual.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23274e13'/%3E%3Crect x='14' y='22' width='10' height='56' rx='4' fill='%23d93a2b'/%3E%3Crect x='28' y='22' width='10' height='56' rx='4' fill='%23e3a008'/%3E%3Crect x='42' y='22' width='10' height='56' rx='4' fill='%233d9142'/%3E%3Crect x='56' y='22' width='10' height='56' rx='4' fill='%232b7bbb'/%3E%3Crect x='70' y='22' width='10' height='56' rx='4' fill='%23b04a8a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="topbar">
+  <a class="brand" href="#main">Kiwi Keys</a>
+  <nav aria-label="Site">
+    <a href="#play">Play</a><a href="#weeks">Four weeks</a><a href="#book">Build Book</a><a href="#waitlist">Waitlist</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Kiwi Keys</p>
+      <h1>A book you can play.</h1>
+      <p class="lede">Kids build their own cardboard keyboard and synth, one part at a time. Every shipment comes with a Kiwi story book, and the story is the build manual.</p>
+      <p>Read a bit. Build a bit. Make a noise. That is the whole plan.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#play">Try the keys</a>
+        <a class="button" href="#book">Open Build Book 1</a>
+      </div>
+      <p class="small">Ages 4 to 8. Big parts, no soldering, no small screws, no app required to make noise.</p>
+    </div>
+    <figure class="hero-art"><img id="heroImg" alt="A curious kiwi playing a cardboard keyboard while a tūī sings"><figcaption>Kiwi Finds the Keys, Build Book 1.</figcaption></figure>
+  </section>
+
+  <section id="play" class="section" aria-labelledby="playHeading">
+    <p class="kicker">Playground</p>
+    <h2 id="playHeading">All four weeks, in your browser</h2>
+    <p>Tap a key. Keys, drums, native bird voices, silly synth voices, echo and loop. On a computer, keys A S D F G H J K play too, Tab reaches every key and drum, Enter or Space plays it, and arrow keys move between keys. Volume is kept gentle, like the real one will be.</p>
+    <div class="keyboard-card" role="group" aria-label="Playable Kiwi Keys keyboard">
+      <div class="voice-row" role="group" aria-label="Voice">
+        <button type="button" class="chip voice active" data-voice="keys" aria-pressed="true">Keys</button>
+        <button type="button" class="chip voice" data-voice="tui" aria-pressed="false">Tūī call</button>
+        <button type="button" class="chip voice" data-voice="space" aria-pressed="false">Space synth</button>
+        <button type="button" class="chip voice" data-voice="underwater" aria-pressed="false">Underwater</button>
+        <button type="button" class="chip" id="echoToggle" aria-pressed="false">Echo cave off</button>
+      </div>
+      <div class="bird-row" role="group" aria-labelledby="birdVoicesLabel">
+        <span class="bird-label" id="birdVoicesLabel">Native birds:</span>
+        <button type="button" class="chip voice bird" data-voice="korimako" aria-pressed="false" aria-label="Korimako, bellbird voice">Korimako</button>
+        <button type="button" class="chip voice bird" data-voice="ruru" aria-pressed="false" aria-label="Ruru, morepork voice">Ruru</button>
+        <button type="button" class="chip voice bird" data-voice="kakapo" aria-pressed="false" aria-label="Kākāpō boom voice">Kākāpō boom</button>
+        <button type="button" class="chip voice bird" data-voice="kiwi" aria-pressed="false" aria-label="Kiwi call voice">Kiwi</button>
+        <button type="button" class="chip voice bird" data-voice="piwakawaka" aria-pressed="false" aria-label="Pīwakawaka, fantail voice">Pīwakawaka</button>
+        <button type="button" class="chip voice bird" data-voice="kea" aria-pressed="false" aria-label="Kea call voice">Kea</button>
+        <button type="button" class="chip voice bird" data-voice="weka" aria-pressed="false" aria-label="Weka call voice">Weka</button>
+      </div>
+      <p class="small light-text bird-status" id="birdStatus" role="status" aria-live="polite">Pick a native bird, then play the keys. Tūī is up with the other voices. Drums and synth stay right where they are.</p>
+      <div class="keys" id="mainKeys" role="group" aria-label="Keyboard notes"></div>
+      <div class="drums" id="drums" role="group" aria-label="Drum pads"></div>
+      <div class="play-actions">
+        <button type="button" class="button light" id="playTune">▶ Kiwi Answers the Tūī</button>
+        <button type="button" class="button light" id="dawnChorus" aria-pressed="false">▶ Hear the birds: dawn chorus</button>
+        <button type="button" class="button record" id="recordLoop" aria-pressed="false">● Record a loop</button>
+        <button type="button" class="button light" id="stopLoop" hidden>Stop loop</button>
+      </div>
+      <p class="small light-text" id="loopStatus" role="status" aria-live="polite">Tap a key, then record a loop of your own tune.</p>
+    </div>
+  </section>
+
+  <section id="weeks" class="section" aria-labelledby="weeksHeading">
+    <p class="kicker">The journey</p>
+    <h2 id="weeksHeading">Four parts. One instrument. One concert.</h2>
+    <div class="cards">
+      <article class="card"><span class="badge">Part 1</span><h3>Kiwi Finds the Keys</h3><p>Kiwi hears a tūī singing and wants to answer back. Start with a shoebox from home. Hunt eight teaspoons from the cutlery drawer, stick them down as touch keys, plug in the brain and speaker. Sound on day one, no new plastic keys yet.</p></article>
+      <article class="card"><span class="badge">Part 2</span><h3>The Drum Birds</h3><p>The tūī and the weka show Kiwi rhythm: rain on the whare roof, waves, heartbeat. Add four drum pads and a tempo knob.</p></article>
+      <article class="card"><span class="badge">Part 3</span><h3>The Real Keys Arrive</h3><p>The flat-pack cardboard body arrives. Grown-ups open the pre-scored top and the real, tangible moving keys drop in on their tray. That is the magic moment: the shoebox piano grows up.</p></article>
+      <article class="card"><span class="badge">Part 4</span><h3>The Big Concert</h3><p>Whānau and mates gather. Add the loop button, decorate the instrument, make tickets, charge one biscuit each. No refunds.</p></article>
+    </div>
+  </section>
+
+  <section class="section heritage">
+    <p class="kicker">Why Kiwi</p>
+    <h2>Story first, learning hiding inside the jokes</h2>
+    <p>A curious kiwi, a singing tūī, a busy weka and a very tall moa, in the spirit of Toi Toi Valley. New stories with te reo woven in naturally, native birds and beasts, wordplay, and problems solved together.</p>
+    <p class="whanau-line">We're just a couple of different whānau from the bottom of the world, making this together for our kids.</p>
+  </section>
+
+  <section class="section">
+    <p class="kicker">Sustainability</p>
+    <h2>The spoon-key hunt</h2>
+    <p>Every home has a cutlery drawer. Stage one asks kids to hunt eight teaspoons and turn them into keys, so the first instrument is made from what is already there. Pegs, iceblock sticks and bottle caps can join in too.</p>
+    <p>The tangible keys come later, in the final flat-pack stage, and the whole kit is designed to be scalable and drop-shippable: flat, light, no handling, a fulfilment partner can kit and ship it. One day, spoon sourcing through hospice second-hand shops could prop up not-for-profits as well as pianos.</p>
+  </section>
+
+  <section id="book" class="section" aria-labelledby="bookHeading">
+    <p class="kicker">Interactive prototype</p>
+    <h2 id="bookHeading">Build Book 1: Kiwi Finds the Keys</h2>
+    <p>The prototype build book, as a website. Swipe or tap through the pages, tick off treasures, test early, follow the tune dots.</p>
+    <div class="book-shell">
+      <div class="book-page" id="bookPage"></div>
+      <div class="book-nav">
+        <button type="button" class="button" id="bookPrev">← Back</button>
+        <span id="bookCount" role="status" aria-live="polite"></span>
+        <button type="button" class="button primary" id="bookNext">Next →</button>
+      </div>
+      <div class="book-dots" id="bookDots" role="group" aria-label="Book pages"></div>
+    </div>
+  </section>
+
+  <section id="waitlist" class="section" aria-labelledby="waitlistHeading">
+    <p class="kicker">Waitlist</p>
+    <h2 id="waitlistHeading">Keen? Tell us what it is worth to you</h2>
+    <p>We have not set a price. No anchor, no games. Join the waitlist and tell us honestly what a finished four-part set would be worth to your whānau.</p>
+    <form id="waitlistForm" class="form-card">
+      <label for="waitlistEmail">Your email</label><input id="waitlistEmail" type="email" name="email" required autocomplete="email" placeholder="you@example.co.nz" aria-describedby="waitlistStatus">
+      <label for="waitlistName">Your name, if you like</label><input id="waitlistName" type="text" name="name" autocomplete="name">
+      <fieldset><legend>What would you pay for the finished four-part set?</legend>
+        <label class="radio"><input type="radio" name="price" value="under-100"> Under NZ$100</label>
+        <label class="radio"><input type="radio" name="price" value="100-150"> NZ$100 to 150</label>
+        <label class="radio"><input type="radio" name="price" value="over-150"> Over NZ$150</label>
+        <label class="radio"><input type="radio" name="price" value="not-sure"> Not sure yet</label>
+      </fieldset>
+      <label for="waitlistNotes">Anything else?</label><textarea id="waitlistNotes" name="notes" rows="3" placeholder="Ages of your kids, school or kura interest, gift or for home..."></textarea>
+      <span class="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+      <button class="button primary" type="submit">Join the waitlist</button>
+      <p class="form-status" id="waitlistStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="feedback" class="section" aria-labelledby="feedbackHeading">
+    <p class="kicker">Prototype feedback</p>
+    <h2 id="feedbackHeading">Built one? Tell us where it got hard</h2>
+    <p>Prototype detective work is exactly the feedback this build needs. Where did the builder get bored, stuck, or need rescuing?</p>
+    <form id="feedbackForm" class="form-card">
+      <label for="feedbackEmail">Your email, if you want a reply</label><input id="feedbackEmail" type="email" name="email" autocomplete="email">
+      <label for="feedbackBuild">Which build?</label><select id="feedbackBuild" name="build"><option value="first">First build</option><option value="second">Second build</option><option value="both">Both builds</option><option value="other">Just looking</option></select>
+      <label for="feedbackMessage">What happened?</label><textarea id="feedbackMessage" name="message" rows="5" required placeholder="Touch keys through cardboard, fiddliest wiring step, how long it really took, did they come back and play next day..."></textarea>
+      <fieldset><legend>Gut check: what would a parent pay for the finished set?</legend>
+        <label class="radio"><input type="radio" name="price" value="under-100"> Under NZ$100</label>
+        <label class="radio"><input type="radio" name="price" value="100-150"> NZ$100 to 150</label>
+        <label class="radio"><input type="radio" name="price" value="over-150"> Over NZ$150</label>
+        <label class="radio"><input type="radio" name="price" value="not-sure"> Not sure yet</label>
+      </fieldset>
+      <span class="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+      <button class="button primary" type="submit">Send feedback</button>
+      <p class="form-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <p><strong>Kiwi Keys</strong> · kiwi-keys.example</p>
+  <p>We're just a couple of different whānau from the bottom of the world, making this together for our kids.</p>
+  <p>Kia ora for building. Ngā mihi.</p>
+</footer>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
