@@ -1,0 +1,40 @@
+name: Extract Kiwi Keys site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract-kiwi-keys.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repo root
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          dest = pathlib.Path('/tmp/site')
+          dest.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile('kiwi-keys-site.zip') as z:
+              z.extractall(dest)
+          shutil.rmtree(dest / '__MACOSX', ignore_errors=True)
+          entries = [p for p in dest.iterdir() if p.name != '__MACOSX']
+          src = dest
+          if not (dest / 'index.html').exists() and len(entries) == 1 and entries[0].is_dir():
+              src = entries[0]
+          for p in src.iterdir():
+              target = pathlib.Path(p.name)
+              if p.is_dir():
+                  shutil.copytree(p, target, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(p, target)
+          print('Extracted site files to repo root')
+          PY
+          rm -f kiwi-keys-site.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Kiwi Keys site to repo root"
+          git push
